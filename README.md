@@ -1,6 +1,6 @@
 # 🧠 Scalp Risk — OCR-Based Scalp Health Analysis Platform
 
-A full-stack web application that analyzes scalp health risk levels from uploaded documents using OCR technology. Built with Laravel, Inertia.js, and React.
+A full-stack web app for analyzes scalp health risk levels from uploaded documents using OCR technology. Built with Laravel, Inertia.js, and React.
 
 ![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=flat&logo=laravel&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)
