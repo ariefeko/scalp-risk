@@ -1,4 +1,4 @@
-# 🧠 Scalp Risk — AI-Powered Scalp Analysis Platform
+# 🧠 Scalp Risk — OCR-Based Scalp Health Analysis Platform
 
 A full-stack web application that analyzes scalp health risk levels from uploaded documents using OCR technology. Built with Laravel, Inertia.js, and React.
 
