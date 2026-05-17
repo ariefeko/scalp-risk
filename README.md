@@ -1,206 +1,241 @@
-# Scalp Risk
+# 🧠 Scalp Risk — AI-Powered Scalp Analysis Platform
 
-**Scalp Risk** adalah aplikasi berbasis Laravel yang digunakan untuk menganalisis screenshot aktivitas lari menggunakan teknologi OCR (Optical Character Recognition).
+A full-stack web application that analyzes scalp health risk levels from uploaded documents using OCR technology. Built with Laravel, Inertia.js, and React.
 
-Aplikasi ini dapat mengekstrak data seperti **jarak, pace, kalori, waktu, dan elevasi** dari gambar aktivitas lari (misalnya dari aplikasi seperti Strava).
-
-Proses OCR menggunakan **Tesseract OCR** dengan preprocessing gambar menggunakan **Imagick** untuk meningkatkan akurasi pembacaan teks.
-
----
-
-# 🚀 Tech Stack
-
-Backend
-
-* Laravel 11
-* PHP 8.4
-* MySQL
-* Tesseract OCR
-* Imagick
-
-Frontend
-
-* Vue 3
-* Inertia.js
-* TailwindCSS
-* Vite
-
-Environment
-
-* Docker menggunakan Laravel Sail
+![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=flat&logo=laravel&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)
+![Inertia.js](https://img.shields.io/badge/Inertia.js-1.0-9553E9?style=flat)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?style=flat&logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat)
 
 ---
 
-# 📦 Fitur Utama
+## ✨ Features
 
-* Upload screenshot aktivitas lari
-* Preprocessing gambar menggunakan Imagick
-* Ekstraksi teks menggunakan Tesseract OCR
-* Parsing data menggunakan Regex
-* Interface berbasis Vue + Inertia
+- 📄 **OCR Document Reader** — Upload images or PDFs (JPG, PNG, TIFF, BMP, PDF) and extract text automatically using Tesseract OCR
+- 🔬 **Risk Analyzer Engine** — Keyword-based scoring system that classifies scalp health into Low / Medium / High risk levels
+- 📊 **User Dashboard** — Visual risk distribution chart, recent scan history, and stats overview
+- 🗂️ **Scan History** — Full paginated history of all scans with status tracking
+- 🔐 **Authentication** — Register, login, and session management
+- 🛡️ **Admin Panel** — User management, activity monitoring, toggle admin/active status
+- 📱 **Responsive UI** — Clean, mobile-friendly interface built with Tailwind CSS
 
-Contoh data yang berhasil diekstrak:
+---
 
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8.2, Laravel 11 |
+| Frontend | React 18, Inertia.js, Tailwind CSS |
+| OCR Engine | Tesseract OCR (open source, free) |
+| Database | MySQL / PostgreSQL |
+| Cache & Queue | Redis |
+| CI/CD | GitHub Actions |
+| Deployment | Docker, Platform.sh / DigitalOcean |
+| Charts | Recharts |
+
+---
+
+## 📸 Screenshots
+
+> Dashboard — Risk overview with pie chart and recent scans
+
+> Scan Upload — Drag & drop file uploader with preview
+
+> Scan Result — Risk score bar, detected factors, and extracted OCR text
+
+> Admin Panel — User management with scan statistics
+
+---
+
+## 🚀 Getting Started
+
+### Requirements
+
+- PHP 8.2+
+- Composer
+- Node.js 18+
+- MySQL or PostgreSQL
+- Redis
+- Tesseract OCR installed on your system
+
+### Install Tesseract
+
+**Ubuntu/Debian:**
+```bash
+sudo apt-get install tesseract-ocr
 ```
-Distance: 9.14 km
-Pace: 5:51/km
-Calories: 577
-Elevation: 180 m
-Moving Time: 53:25
+
+**macOS:**
+```bash
+brew install tesseract
 ```
+
+**Windows:**
+Download installer from [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki)
 
 ---
 
-# 🛠 Persyaratan Sistem
+### Installation
 
-Pastikan sistem sudah memiliki:
-
-* Docker
-* Docker Compose
-* Docker
-* Node.js (versi 18 atau lebih baru)
-* Git
-
----
-
-# ⚙️ Cara Instalasi
-
-Clone repository:
-
-```
-git clone https://gitlab.com/your-username/scalp-risk.git
+**1. Clone the repository**
+```bash
+git clone https://github.com/ariefeko/scalp-risk.git
 cd scalp-risk
 ```
 
-Install dependency Laravel:
-
-```
+**2. Install PHP dependencies**
+```bash
 composer install
 ```
 
-Install dependency frontend:
-
-```
+**3. Install Node dependencies**
+```bash
 npm install
 ```
 
-Salin file environment:
-
-```
+**4. Setup environment**
+```bash
 cp .env.example .env
-```
-
-Generate application key:
-
-```
 php artisan key:generate
 ```
 
+**5. Configure your `.env`**
+```env
+DB_CONNECTION=mysql
+DB_DATABASE=scalp_risk
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+
+TESSERACT_PATH=tesseract
+```
+
+**6. Run migrations & seeders**
+```bash
+php artisan migrate --seed
+```
+
+**7. Build frontend assets**
+```bash
+npm run build
+```
+
+**8. Start the server**
+```bash
+php artisan serve
+```
+
+Visit `http://localhost:8000` — done! 🎉
+
 ---
 
-# 🐳 Menjalankan Project dengan Laravel Sail
+### Default Admin Account
 
-Jalankan container Docker:
-
+After seeding, login with:
 ```
-./vendor/bin/sail up -d
-```
-
-Jalankan migrasi database:
-
-```
-./vendor/bin/sail artisan migrate
-```
-
-Menjalankan development server frontend:
-
-```
-./vendor/bin/sail npm run dev
-```
-
-Aplikasi dapat diakses melalui:
-
-```
-http://localhost
-```
-
----
-
-# 📂 Struktur Project
-
-```
-app
- ├── Http
- │   └── Controllers
- │       └── OcrController.php
- │
- └── Services
-     └── OcrService.php
-
-resources
- └── js
-     └── Pages
-         └── Ocr
-             └── Test.vue
+Email:    admin@scalprisk.com
+Password: password
 ```
 
 ---
 
-# 🔍 Alur Proses OCR
+## ⚙️ How It Works
 
-1. User mengupload screenshot aktivitas
-2. Gambar diproses menggunakan Imagick:
+```
+User uploads image/PDF
+        ↓
+Tesseract OCR extracts text
+        ↓
+Risk Analyzer scans for keywords
+        ↓
+Score calculated (0–100)
+        ↓
+Risk Level assigned: Low / Medium / High
+        ↓
+Result saved to database + shown on dashboard
+```
 
-   * Auto orientasi
-   * Resize (2x)
-   * Konversi grayscale
-   * Sharpen
-   * Adaptive threshold
-3. Tesseract melakukan OCR pada gambar yang telah diproses
-4. Data teks diparsing menggunakan Regex
-5. Data hasil ekstraksi ditampilkan di halaman Vue
+**Risk scoring logic:**
+- High-risk keywords (e.g. alopecia, psoriasis, lesion) → +25 points each
+- Medium-risk keywords (e.g. dandruff, thinning, itching) → +12 points each
+- Low-risk keywords (e.g. healthy, normal, no abnormality) → -5 points each
+- Score clamped between 0–100
+- Low: 0–29 | Medium: 30–69 | High: 70–100
 
 ---
 
-# 🧪 Endpoint OCR
+## 📁 Project Structure
 
 ```
-GET  /ocr
-POST /ocr
-```
-
-Endpoint ini digunakan untuk upload gambar dan menampilkan hasil OCR.
-
----
-
-# 📊 Pengembangan Selanjutnya
-
-Beberapa fitur yang direncanakan:
-
-* Crop area statistik sebelum OCR
-* Sistem penilaian aktivitas (scoring engine)
-* Penyimpanan histori aktivitas
-* Dashboard analisis performa
-
----
-
-# 🧑‍💻 Development
-
-Untuk menjalankan perintah Laravel melalui Sail:
-
-```
-./vendor/bin/sail artisan
-```
-
-Contoh:
-
-```
-./vendor/bin/sail artisan migrate
-./vendor/bin/sail artisan tinker
+scalp-risk/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── Auth/AuthController.php
+│   │   ├── DashboardController.php
+│   │   ├── ScanController.php
+│   │   └── Admin/
+│   ├── Models/
+│   │   ├── User.php
+│   │   └── Scan.php
+│   └── Services/
+│       ├── OcrService.php          ← Tesseract wrapper
+│       └── RiskAnalyzerService.php ← Scoring engine
+├── resources/js/
+│   ├── Pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── Scans/
+│   │   │   ├── Upload.jsx
+│   │   │   ├── Index.jsx
+│   │   │   └── Show.jsx
+│   │   └── Admin/
+│   │       ├── Dashboard.jsx
+│   │       └── Users/
+│   └── Layouts/
+│       └── AppLayout.jsx
+└── database/migrations/
 ```
 
 ---
 
-# 📜 Lisensi
+## 🔧 Customizing Risk Keywords
 
-Project ini menggunakan lisensi MIT.
+Edit `app/Services/RiskAnalyzerService.php` to add your own keywords:
+
+```php
+protected array $highRiskKeywords = [
+    'alopecia', 'psoriasis', 'lesion', // add more here
+];
+
+protected array $mediumRiskKeywords = [
+    'dandruff', 'thinning', // add more here
+];
+```
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Queue-based async OCR processing for large files
+- [ ] Image preprocessing (contrast, sharpening) before OCR
+- [ ] Export scan report to PDF
+- [ ] Multi-language OCR support (Bahasa Indonesia)
+- [ ] REST API for mobile app integration
+- [ ] AI-powered analysis using OpenAI Vision API
+
+---
+
+## 👨‍💻 Author
+
+**Arief Eko Wicaksono**
+Senior Fullstack Engineer — Laravel · Node.js · Vue.js · React
+
+- 🌐 [LinkedIn](https://www.linkedin.com/in/arief-eko-wicaksono-4175a12a)
+- 💻 [GitHub](https://github.com/ariefeko)
+- 📧 riff.sense@gmail.com
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).

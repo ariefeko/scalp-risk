@@ -53,12 +53,21 @@ class OcrService
 
         $ocr = new TesseractOCR($processed);
 
-        $ocr->oem(1)
-            ->psm(4)
-            ->lang('eng')
-            ->config('tessedit_char_whitelist', '0123456789.:/kmCalMorningRun ');
-
-        return $ocr->run();
+        // $ocr->oem(1)
+        //     ->psm(3)
+        //     ->lang('eng');
+        //     ->config('tessedit_char_whitelist', '0123456789.:/kmCalMorningRun ');
+        
+        $ocr->psm(3)
+            ->lang('eng');
+            // ->config('tessedit_char_whitelist', '0123456789.:/kmCalMorningRun ');
+        
+        try {
+            return $ocr->run();
+        } catch (\Exception $e) {
+            dd($e->getMessage()); // Lihat pesan error sistem yang lebih detail di sini
+        }
+        // return $ocr->run();
     }
 
     public function parse(string $text): array
